@@ -1,0 +1,6 @@
+06_Posting/ig_token*
+06_Posting/token_meta.json
+06_Posting/_render/
+06_Posting/posting.lock
+06_Posting/*.tmp
+*.bat

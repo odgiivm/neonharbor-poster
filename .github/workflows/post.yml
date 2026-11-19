@@ -1,0 +1,51 @@
+name: Neon Harbor poster
+
+on:
+  # schedule:   (switched on after the laptop poster is stopped)
+    # times are UTC. Posts at 14:00 UTC (photo/carousel) and 19:00 UTC (reel), plus 2 catch-up runs after each
+    # - cron: "4 14,15,16,19,20,21 * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "normal = post what is due, check = test token only, dry = build next post without posting"
+        default: "normal"
+        type: choice
+        options: [normal, check, dry]
+
+concurrency:
+  group: poster
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      TZ: Asia/Ulaanbaatar
+      IG_TOKEN: ${{ secrets.IG_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: |
+          pip install -q requests pillow imageio-ffmpeg
+      - name: Run poster
+        working-directory: 06_Posting
+        run: |
+          case "${{ github.event.inputs.mode }}" in
+            check) python post_due.py --check ;;
+            dry)   python post_due.py --dry-run ;;
+            *)     python post_due.py ;;
+          esac
+      - name: Save what was posted
+        if: always()
+        run: |
+          git config user.name "neonharbor-poster"
+          git config user.email "poster@users.noreply.github.com"
+          git add 06_Posting/posted_log.json 06_Posting/log.txt 06_Posting/last_run.txt 2>/dev/null || true
+          git diff --cached --quiet || (git commit -q -m "poster run $(date '+%Y-%m-%d %H:%M')" && git push -q)
