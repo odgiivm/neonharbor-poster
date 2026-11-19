@@ -1,9 +1,9 @@
 name: Neon Harbor poster
 
 on:
-  # schedule:   (switched on after the laptop poster is stopped)
+  schedule:
     # times are UTC. Posts at 14:00 UTC (photo/carousel) and 19:00 UTC (reel), plus 2 catch-up runs after each
-    # - cron: "4 14,15,16,19,20,21 * * *"
+    - cron: "4 14,15,16,19,20,21 * * *"
   workflow_dispatch:
     inputs:
       mode:
