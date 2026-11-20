@@ -1,1 +1,11 @@
 2026-11-19 22:43:51  Token works. Connected to Instagram account @neonharbor.girls (id 17841452901235590).
+2026-11-21 05:44:14  Catching up 2 missed posts, 4 min apart.
+2026-11-21 05:44:14  Posting #50 2026-11-21_AM_Kaia.png (Carousel, due 2026-11-20 22:00)...
+2026-11-21 05:44:16  Uploaded media via uguu.se.
+2026-11-21 05:44:33  Uploaded media via uguu.se.
+2026-11-21 05:44:39  Uploaded media via uguu.se.
+2026-11-21 05:44:55  Uploaded media via uguu.se.
+2026-11-21 05:46:27  UNCERTAIN #50 2026-11-21_AM_Kaia.png: publish returned an error (Instagram API error on 17841452901235590/media_publish: {"message": "Application request limit reached", "type": "OAuthException", "is_transient": false, "code": 4, "error_subcode": 2207051, "error_us). NOT retrying automatically to avoid duplicates - check the profile; to retry, remove it from posted_log.json.
+2026-11-21 05:50:27  Posting #51 2026-11-21_PM_Hana.png (Reel, due 2026-11-21 03:00)...
+2026-11-21 05:50:37  Uploaded media via uguu.se.
+2026-11-21 05:51:33  POSTED #51 2026-11-21_PM_Hana.png as Reel to @neonharbor.girls

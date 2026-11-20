@@ -243,5 +243,14 @@
   "as": "Photo",
   "posted_at": "2026-11-19T20:12:25",
   "note": "published despite API error; 4 copies (20:12, 20:20, 21:01, 22:01) - delete 3 extras in app"
+ },
+ "2026-11-21_AM_Kaia.png": {
+  "as": "UNCERTAIN - check Instagram",
+  "posted_at": "2026-11-21T05:46:27"
+ },
+ "2026-11-21_PM_Hana.png": {
+  "media_id": "18646459138063326",
+  "as": "Reel",
+  "posted_at": "2026-11-21T05:51:33"
  }
 }
