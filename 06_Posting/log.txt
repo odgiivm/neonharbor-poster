@@ -16,3 +16,10 @@
 2026-11-22 04:30:33  Posting #53 2026-11-23_AM_Reina.png (Reel, due 2026-11-22 03:00)...
 2026-11-22 04:30:43  Uploaded media via uguu.se.
 2026-11-22 04:31:13  POSTED #53 2026-11-23_AM_Reina.png as Reel to @neonharbor.girls
+2026-11-23 04:38:06  Catching up 2 missed posts, 4 min apart.
+2026-11-23 04:38:06  Posting #54 2026-11-23_PM_Kaia.png (Photo, due 2026-11-22 22:00)...
+2026-11-23 04:38:08  Uploaded media via uguu.se.
+2026-11-23 04:39:28  UNCERTAIN #54 2026-11-23_PM_Kaia.png: publish returned an error (Instagram API error on 17841452901235590/media_publish: {"message": "Application request limit reached", "type": "OAuthException", "is_transient": false, "code": 4, "error_subcode": 2207051, "error_us). NOT retrying automatically to avoid duplicates - check the profile; to retry, remove it from posted_log.json.
+2026-11-23 04:43:28  Posting #55 2026-11-22_PM_Hana_Saya.png (Reel, due 2026-11-23 03:00)...
+2026-11-23 04:43:43  Uploaded media via uguu.se.
+2026-11-23 04:44:23  POSTED #55 2026-11-22_PM_Hana_Saya.png as Reel to @neonharbor.girls
