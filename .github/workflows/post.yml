@@ -2,8 +2,9 @@ name: Neon Harbor poster
 
 on:
   schedule:
-    # times are UTC. Posts at 14:00 UTC (photo/carousel) and 19:00 UTC (reel), plus 2 catch-up runs after each
-    - cron: "4 14,15,16,19,20,21 * * *"
+    # Main runs are started at 14:03 and 19:03 UTC by a Claude scheduled task (GitHub's own timer is unreliable).
+    # These are backup catch-up runs only.
+    - cron: "33 15,21 * * *"
   workflow_dispatch:
     inputs:
       mode:
@@ -49,4 +50,4 @@ jobs:
           git config user.name "neonharbor-poster"
           git config user.email "poster@users.noreply.github.com"
           git add 06_Posting/posted_log.json 06_Posting/log.txt 06_Posting/last_run.txt 06_Posting/audit.json 2>/dev/null || true
-          git diff --cached --quiet || (git commit -q -m "poster run $(date '+%Y-%m-%d %H:%M')" && git push -q)
+          git diff --cached --quiet || (git commit -q -m "poster run $(date '+%Y-%m-%d %H:%M')" && (git push -q || (git pull -q --rebase && git push -q)))
