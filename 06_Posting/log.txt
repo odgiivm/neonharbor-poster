@@ -188,3 +188,36 @@ Traceback (most recent call last):
     raise RuntimeError(f"Instagram API error on {path}: {json.dumps(err)[:500]}")
 RuntimeError: Instagram API error on 17841452901235590/media: {"message": "The image format is not supported.", "type": "OAuthException", "code": 36001, "error_subcode": 2207083, "is_transient": false, "error_user_title": "Unknown Image Format", "error_user_msg": "The image could not be processed because its format could not be recognized. This usually means the file is corrupted, not a valid image, or the URL returned an error page instead of an image. Please verify that the image_url points to a valid image file in a supported format (JPEG, PNG, GIF, Web
 
+2026-12-04 22:04:29  Catching up 2 missed posts, 4 min apart.
+2026-12-04 22:04:29  Posting #75 2026-12-03_PM_Reina.png (Reel, due 2026-12-03 03:00)...
+2026-12-04 22:04:53  Uploaded media via tmpfiles.org.
+2026-12-04 22:08:39  Reel failed for 2026-12-03_PM_Reina.png (Instagram could not process the media (status ERROR).) - posting it as a photo instead.
+2026-12-04 22:08:52  Uploaded media via tmpfiles.org.
+2026-12-04 22:08:54  FAILED #75 2026-12-03_PM_Reina.png: Instagram API error on 17841452901235590/media: {"message": "The image format is not supported.", "type": "OAuthException", "code": 36001, "error_subcode": 2207083, "is_transient": false, "error_user_title": "Unknown Image Format", "error_user_msg": "The image could not be processed because its format could not be recognized. This usually means the file is corrupted, not a valid image, or the URL returned an error page instead of an image. Please verify that the image_url points to a valid image file in a supported format (JPEG, PNG, GIF, Web
+Traceback (most recent call last):
+  File "/home/runner/work/neonharbor-poster/neonharbor-poster/06_Posting/post_due.py", line 400, in run
+    media_id, as_kind = publish(p, token, ig_id)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/neonharbor-poster/neonharbor-poster/06_Posting/post_due.py", line 316, in publish
+    c = api("POST", f"{ig_id}/media", token, image_url=url, caption=post["caption"])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/neonharbor-poster/neonharbor-poster/06_Posting/post_due.py", line 93, in api
+    raise RuntimeError(f"Instagram API error on {path}: {json.dumps(err)[:500]}")
+RuntimeError: Instagram API error on 17841452901235590/media: {"message": "The image format is not supported.", "type": "OAuthException", "code": 36001, "error_subcode": 2207083, "is_transient": false, "error_user_title": "Unknown Image Format", "error_user_msg": "The image could not be processed because its format could not be recognized. This usually means the file is corrupted, not a valid image, or the URL returned an error page instead of an image. Please verify that the image_url points to a valid image file in a supported format (JPEG, PNG, GIF, Web
+
+2026-12-04 22:12:54  Posting #77 2026-12-04_PM_Hana.png (Reel, due 2026-12-04 03:00)...
+2026-12-04 22:13:16  Uploaded media via tmpfiles.org.
+2026-12-04 22:17:20  Reel failed for 2026-12-04_PM_Hana.png (Instagram could not process the media (status ERROR).) - posting it as a photo instead.
+2026-12-04 22:17:34  Uploaded media via tmpfiles.org.
+2026-12-04 22:17:36  FAILED #77 2026-12-04_PM_Hana.png: Instagram API error on 17841452901235590/media: {"message": "The image format is not supported.", "type": "OAuthException", "code": 36001, "error_subcode": 2207083, "is_transient": false, "error_user_title": "Unknown Image Format", "error_user_msg": "The image could not be processed because its format could not be recognized. This usually means the file is corrupted, not a valid image, or the URL returned an error page instead of an image. Please verify that the image_url points to a valid image file in a supported format (JPEG, PNG, GIF, Web
+Traceback (most recent call last):
+  File "/home/runner/work/neonharbor-poster/neonharbor-poster/06_Posting/post_due.py", line 400, in run
+    media_id, as_kind = publish(p, token, ig_id)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/neonharbor-poster/neonharbor-poster/06_Posting/post_due.py", line 316, in publish
+    c = api("POST", f"{ig_id}/media", token, image_url=url, caption=post["caption"])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/neonharbor-poster/neonharbor-poster/06_Posting/post_due.py", line 93, in api
+    raise RuntimeError(f"Instagram API error on {path}: {json.dumps(err)[:500]}")
+RuntimeError: Instagram API error on 17841452901235590/media: {"message": "The image format is not supported.", "type": "OAuthException", "code": 36001, "error_subcode": 2207083, "is_transient": false, "error_user_title": "Unknown Image Format", "error_user_msg": "The image could not be processed because its format could not be recognized. This usually means the file is corrupted, not a valid image, or the URL returned an error page instead of an image. Please verify that the image_url points to a valid image file in a supported format (JPEG, PNG, GIF, Web
+
