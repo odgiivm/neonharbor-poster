@@ -11,7 +11,7 @@ on:
         description: "normal = post what is due, check = test token only, dry = build next post without posting"
         default: "normal"
         type: choice
-        options: [normal, check, dry, audit]
+        options: [normal, check, dry, audit, hosttest]
 
 concurrency:
   group: poster
@@ -42,6 +42,7 @@ jobs:
             check) python post_due.py --check ;;
             dry)   python post_due.py --dry-run ;;
             audit) python audit.py ;;
+            hosttest) python hosttest.py ;;
             *)     python post_due.py ;;
           esac
       - name: Save what was posted
@@ -49,5 +50,5 @@ jobs:
         run: |
           git config user.name "neonharbor-poster"
           git config user.email "poster@users.noreply.github.com"
-          git add 06_Posting/posted_log.json 06_Posting/log.txt 06_Posting/last_run.txt 06_Posting/audit.json 2>/dev/null || true
+          git add 06_Posting/posted_log.json 06_Posting/log.txt 06_Posting/last_run.txt 06_Posting/audit.json 06_Posting/hosttest.json 2>/dev/null || true
           git diff --cached --quiet || (git commit -q -m "poster run $(date '+%Y-%m-%d %H:%M')" && (git push -q || (git pull -q --rebase && git push -q)))
