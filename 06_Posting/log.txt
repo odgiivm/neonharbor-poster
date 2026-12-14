@@ -1789,3 +1789,66 @@ Traceback (most recent call last):
     raise RuntimeError(f"Instagram API error on {path}: {json.dumps(err)[:500]}")
 RuntimeError: Instagram API error on 17841452901235590/media: {"message": "The image format is not supported.", "type": "OAuthException", "code": 36001, "error_subcode": 2207083, "is_transient": false, "error_user_title": "Unknown Image Format", "error_user_msg": "The image could not be processed because its format could not be recognized. This usually means the file is corrupted, not a valid image, or the URL returned an error page instead of an image. Please verify that the image_url points to a valid image file in a supported format (JPEG, PNG, GIF, Web
 
+2026-12-14 13:51:28  Catching up 4 missed posts, 4 min apart.
+2026-12-14 13:51:28  Posting #93 2026-12-12_PM_Saya.png (Reel, due 2026-12-12 03:00)...
+2026-12-14 13:51:54  Uploaded media via tmpfiles.org.
+2026-12-14 13:51:57  Reel failed for 2026-12-12_PM_Saya.png (Instagram API error on 17841452901235590/media: {"message": "An unknown error has occurred.", "type": "OAuthException", "code": 1, "fbtrace_id": "AWmfktTmyG2G6AFb1F4AMwD"}) - posting it as a photo instead.
+2026-12-14 13:52:12  Uploaded media via tmpfiles.org.
+2026-12-14 13:52:14  FAILED #93 2026-12-12_PM_Saya.png: Instagram API error on 17841452901235590/media: {"message": "An unknown error has occurred.", "type": "OAuthException", "code": 1, "fbtrace_id": "ACGQM-kooaW5N_31CtAT8jY"}
+Traceback (most recent call last):
+  File "/home/runner/work/neonharbor-poster/neonharbor-poster/06_Posting/post_due.py", line 400, in run
+    media_id, as_kind = publish(p, token, ig_id)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/neonharbor-poster/neonharbor-poster/06_Posting/post_due.py", line 316, in publish
+    c = api("POST", f"{ig_id}/media", token, image_url=url, caption=post["caption"])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/neonharbor-poster/neonharbor-poster/06_Posting/post_due.py", line 93, in api
+    raise RuntimeError(f"Instagram API error on {path}: {json.dumps(err)[:500]}")
+RuntimeError: Instagram API error on 17841452901235590/media: {"message": "An unknown error has occurred.", "type": "OAuthException", "code": 1, "fbtrace_id": "ACGQM-kooaW5N_31CtAT8jY"}
+
+2026-12-14 13:56:14  Posting #94 2026-12-13_AM_Reina.png (Carousel, due 2026-12-12 22:00)...
+2026-12-14 13:56:31  Uploaded media via tmpfiles.org.
+2026-12-14 13:56:32  FAILED #94 2026-12-13_AM_Reina.png: Instagram API error on 17841452901235590/media: {"message": "An unknown error has occurred.", "type": "OAuthException", "code": 1, "fbtrace_id": "ACoVESiPyetun9tsLOhUz_y"}
+Traceback (most recent call last):
+  File "/home/runner/work/neonharbor-poster/neonharbor-poster/06_Posting/post_due.py", line 400, in run
+    media_id, as_kind = publish(p, token, ig_id)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/neonharbor-poster/neonharbor-poster/06_Posting/post_due.py", line 291, in publish
+    item = api("POST", f"{ig_id}/media", token, image_url=u, is_carousel_item="true")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/neonharbor-poster/neonharbor-poster/06_Posting/post_due.py", line 93, in api
+    raise RuntimeError(f"Instagram API error on {path}: {json.dumps(err)[:500]}")
+RuntimeError: Instagram API error on 17841452901235590/media: {"message": "An unknown error has occurred.", "type": "OAuthException", "code": 1, "fbtrace_id": "ACoVESiPyetun9tsLOhUz_y"}
+
+2026-12-14 14:00:32  Posting #95 2026-12-14_AM_Saya.png (Reel, due 2026-12-13 03:00)...
+2026-12-14 14:00:58  Uploaded media via tmpfiles.org.
+2026-12-14 14:01:00  Reel failed for 2026-12-14_AM_Saya.png (Instagram API error on 17841452901235590/media: {"message": "An unknown error has occurred.", "type": "OAuthException", "code": 1, "fbtrace_id": "AVt1nLNeSgdZMVQ2q3MyEA-"}) - posting it as a photo instead.
+2026-12-14 14:01:21  Uploaded media via tmpfiles.org.
+2026-12-14 14:01:23  FAILED #95 2026-12-14_AM_Saya.png: Instagram API error on 17841452901235590/media: {"message": "An unknown error has occurred.", "type": "OAuthException", "code": 1, "fbtrace_id": "A0D8UhqHK55PaoOHnLn6hOb"}
+Traceback (most recent call last):
+  File "/home/runner/work/neonharbor-poster/neonharbor-poster/06_Posting/post_due.py", line 400, in run
+    media_id, as_kind = publish(p, token, ig_id)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/neonharbor-poster/neonharbor-poster/06_Posting/post_due.py", line 316, in publish
+    c = api("POST", f"{ig_id}/media", token, image_url=url, caption=post["caption"])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/neonharbor-poster/neonharbor-poster/06_Posting/post_due.py", line 93, in api
+    raise RuntimeError(f"Instagram API error on {path}: {json.dumps(err)[:500]}")
+RuntimeError: Instagram API error on 17841452901235590/media: {"message": "An unknown error has occurred.", "type": "OAuthException", "code": 1, "fbtrace_id": "A0D8UhqHK55PaoOHnLn6hOb"}
+
+2026-12-14 14:05:23  Posting #97 2026-12-13_PM_Hana_Kaia.png (Reel, due 2026-12-14 03:00)...
+2026-12-14 14:05:47  Uploaded media via tmpfiles.org.
+2026-12-14 14:05:50  Reel failed for 2026-12-13_PM_Hana_Kaia.png (Instagram API error on 17841452901235590/media: {"message": "An unknown error has occurred.", "type": "OAuthException", "code": 1, "fbtrace_id": "A_155jFqbfLka5rYnUPs1v9"}) - posting it as a photo instead.
+2026-12-14 14:06:06  Uploaded media via tmpfiles.org.
+2026-12-14 14:06:08  FAILED #97 2026-12-13_PM_Hana_Kaia.png: Instagram API error on 17841452901235590/media: {"message": "An unknown error has occurred.", "type": "OAuthException", "code": 1, "fbtrace_id": "Ak3jMa0Q0KFSHElpy7X9TD7"}
+Traceback (most recent call last):
+  File "/home/runner/work/neonharbor-poster/neonharbor-poster/06_Posting/post_due.py", line 400, in run
+    media_id, as_kind = publish(p, token, ig_id)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/neonharbor-poster/neonharbor-poster/06_Posting/post_due.py", line 316, in publish
+    c = api("POST", f"{ig_id}/media", token, image_url=url, caption=post["caption"])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/neonharbor-poster/neonharbor-poster/06_Posting/post_due.py", line 93, in api
+    raise RuntimeError(f"Instagram API error on {path}: {json.dumps(err)[:500]}")
+RuntimeError: Instagram API error on 17841452901235590/media: {"message": "An unknown error has occurred.", "type": "OAuthException", "code": 1, "fbtrace_id": "Ak3jMa0Q0KFSHElpy7X9TD7"}
+
