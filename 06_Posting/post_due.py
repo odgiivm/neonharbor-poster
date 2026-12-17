@@ -174,8 +174,57 @@ def make_reel(src, out):
     os.remove(still)
 
 
+def upload_github(path):
+    """Host one media file on this public repo's 'media' branch and return its raw link.
+    Each upload replaces the branch with a single fresh commit, so the repo does not grow.
+    The link names the exact commit, so it can never serve an older cached file."""
+    name = os.path.basename(path)
+    repo = os.environ["GITHUB_REPOSITORY"]
+    env = dict(os.environ, GIT_INDEX_FILE=os.path.join(RENDER, "media.index"),
+               GIT_AUTHOR_NAME="neonharbor-poster", GIT_AUTHOR_EMAIL="poster@users.noreply.github.com",
+               GIT_COMMITTER_NAME="neonharbor-poster", GIT_COMMITTER_EMAIL="poster@users.noreply.github.com")
+
+    def git(*a):
+        r = subprocess.run(["git", *a], cwd=HERE, env=env, capture_output=True, text=True, timeout=300)
+        if r.returncode:
+            raise RuntimeError(f"git {a[0]} failed: {r.stderr.strip()[-200:]}")
+        return r.stdout.strip()
+
+    os.makedirs(RENDER, exist_ok=True)
+    blob = git("hash-object", "-w", os.path.abspath(path))
+    git("read-tree", "--empty")
+    git("update-index", "--add", "--cacheinfo", f"100644,{blob},{name}")
+    commit = git("commit-tree", git("write-tree"), "-m", f"media {name}")
+    for attempt in range(3):
+        try:
+            git("push", "-q", "--force", "origin", f"{commit}:refs/heads/media")
+            break
+        except Exception:
+            if attempt == 2:
+                raise
+            time.sleep(5)
+
+    url = f"https://raw.githubusercontent.com/{repo}/{commit}/{name}"
+    with open(path, "rb") as f:
+        want = f.read()
+    last = ""
+    for _ in range(12):     # wait until the public link serves exactly our file
+        try:
+            r = requests.get(url, timeout=60)
+            if r.ok and r.content == want:
+                log(f"Uploaded media via GitHub ({r.headers.get('content-type')}).")
+                return url
+            last = f"HTTP {r.status_code}, {len(r.content)} bytes"
+        except Exception as e:
+            last = str(e)[:100]
+        time.sleep(5)
+    raise RuntimeError(f"GitHub media link not reachable ({last})")
+
+
 def upload_public(path):
-    """Instagram fetches media from a public URL. Litterbox links delete themselves after 72h."""
+    """Instagram fetches media from a public URL. In the cloud that is this repo; elsewhere, free file hosts."""
+    if os.environ.get("GITHUB_ACTIONS"):
+        return upload_github(path)
     name = os.path.basename(path)
 
     def litterbox(f):
