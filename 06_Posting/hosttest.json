@@ -1,30 +1,5 @@
 {
- "uguu": {
-  "err": "HTTPSConnectionPool(host='uguu.se', port=443): Max retries exceeded with url: /upload (Caused by NameResolutionError(\"HTTPSConnection(host='uguu.se', "
- },
- "litterbox": {
-  "url": "<html>\r\n<head><title>412 Precondition Failed</title></head>\r\n<body>\r\n<center><h1>412 Precondition Fa"
- },
- "catbox": {
-  "url": "Invalid uploader"
- },
- "tmpfiles": {
-  "url": "https://tmpfiles.org/dl/wQAvR7OAI0vC/ht.jpg",
-  "code": 200,
-  "ctype": "text/html; charset=utf-8",
-  "len": 2913,
-  "jpeg": false,
-  "final": "https://tmpfiles.org/wQAvR7OAI0vC/ht.jpg"
- },
- "0x0": {
-  "url": "uploads disabled because it\u2019s been almost nothing but AI botnet spam for the past few months. will b"
- },
- "filebin": {
-  "url": "https://filebin.net/neonharbortest2114/ht.jpg",
-  "code": 200,
-  "ctype": "text/html; charset=utf-8",
-  "len": 5398,
-  "jpeg": false,
-  "final": "https://filebin.net/neonharbortest2114/ht.jpg"
- }
+ "file": "2026-12-17_PM_Hana.png",
+ "photo": "ACCEPTED by Instagram (not published)",
+ "reel": "ACCEPTED by Instagram (not published)"
 }
