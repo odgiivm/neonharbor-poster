@@ -1991,3 +1991,17 @@ Traceback (most recent call last):
     raise RuntimeError(f"Instagram API error on {path}: {json.dumps(err)[:500]}")
 RuntimeError: Instagram API error on me: {"message": "Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.", "type": "OAuthException", "code": 190, "error_subcode": 0, "fbtrace_id": "A30UghWNMgS5fOrRXZBsJg1"}
 
+2027-01-01 10:03:31  ERROR: Instagram API error on me: {"message": "Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.", "type": "OAuthException", "code": 190, "error_subcode": 0, "fbtrace_id": "AVnySBGlKo-TTrtn_OmoOgI"}
+Traceback (most recent call last):
+  File "/home/runner/work/neonharbor-poster/neonharbor-poster/06_Posting/post_due.py", line 519, in main
+    run(args)
+  File "/home/runner/work/neonharbor-poster/neonharbor-poster/06_Posting/post_due.py", line 422, in run
+    ig_id, name = account(token)
+                  ^^^^^^^^^^^^^^
+  File "/home/runner/work/neonharbor-poster/neonharbor-poster/06_Posting/post_due.py", line 125, in account
+    me = api("GET", "me", token, fields="user_id,username")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/neonharbor-poster/neonharbor-poster/06_Posting/post_due.py", line 93, in api
+    raise RuntimeError(f"Instagram API error on {path}: {json.dumps(err)[:500]}")
+RuntimeError: Instagram API error on me: {"message": "Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.", "type": "OAuthException", "code": 190, "error_subcode": 0, "fbtrace_id": "AVnySBGlKo-TTrtn_OmoOgI"}
+
